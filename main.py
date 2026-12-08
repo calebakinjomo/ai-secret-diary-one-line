@@ -11,8 +11,10 @@ LINE = "He told me to be direct, then asked me to rephrase 'you missed the deadl
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    tmp = "/output/.entry.txt.tmp"
+    with open(tmp, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    os.replace(tmp, "/output/entry.txt")
 
 
 if __name__ == "__main__":
